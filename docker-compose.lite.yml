@@ -1,0 +1,24 @@
+name: bookorbit-lite
+
+services:
+  app:
+    environment:
+      # Keep Node's old-space heap modest on 1 GiB-class hosts. This is a ceiling,
+      # not a promise that the process RSS will stay below this value.
+      NODE_MAX_OLD_SPACE_SIZE: ${NODE_MAX_OLD_SPACE_SIZE:-256}
+      DB_POOL_MAX: ${DB_POOL_MAX:-3}
+      BULK_RUNS_MAX_CONCURRENT: ${BULK_RUNS_MAX_CONCURRENT:-1}
+      FILE_WRITE_MAX_CONCURRENT_WRITES: ${FILE_WRITE_MAX_CONCURRENT_WRITES:-1}
+      COVER_SLOTS_BACKFILL_MODE: ${COVER_SLOTS_BACKFILL_MODE:-skip}
+
+  postgres:
+    command:
+      - postgres
+      - -c
+      - shared_buffers=64MB
+      - -c
+      - max_connections=12
+      - -c
+      - work_mem=2MB
+      - -c
+      - maintenance_work_mem=32MB
