@@ -1,11 +1,10 @@
-name: bookorbit-lite
-
 services:
   app:
+    image: ${LITE_APP_IMAGE:-bookorbit-lite:local}
     environment:
       # Keep Node's old-space heap modest on 1 GiB-class hosts. This is a ceiling,
       # not a promise that the process RSS will stay below this value.
-      NODE_MAX_OLD_SPACE_SIZE: ${NODE_MAX_OLD_SPACE_SIZE:-256}
+      NODE_MAX_OLD_SPACE_SIZE: ${LITE_NODE_MAX_OLD_SPACE_SIZE:-256}
       DB_POOL_MAX: ${DB_POOL_MAX:-3}
       BULK_RUNS_MAX_CONCURRENT: ${BULK_RUNS_MAX_CONCURRENT:-1}
       FILE_WRITE_MAX_CONCURRENT_WRITES: ${FILE_WRITE_MAX_CONCURRENT_WRITES:-1}
