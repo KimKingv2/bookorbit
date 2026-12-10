@@ -17,7 +17,7 @@ export const DB = Symbol('DB');
       useFactory: (config: ConfigService) => {
         const pool = new InstrumentedPgPool(
           createPostgresClientConfig(config.getOrThrow<string>('db.url'), {
-            max: 20,
+            max: config.getOrThrow<number>('db.poolMax'),
             idleTimeoutMillis: 30_000,
             connectionTimeoutMillis: 5_000,
             statement_timeout: 30_000,
