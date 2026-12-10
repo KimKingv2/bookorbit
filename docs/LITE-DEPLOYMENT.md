@@ -4,6 +4,14 @@ This file is an opt-in resource profile for small self-hosted hosts. It layers o
 
 ## Start
 
+Build the image from the `lite` branch first:
+
+```bash
+docker build -t bookorbit-lite:local .
+```
+
+Then start the existing upstream stack with the Lite overlay:
+
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.lite.yml up -d
 ```
@@ -14,7 +22,7 @@ Keep the normal `.env` file and required secrets from the upstream installation 
 
 | Setting | Lite default | Purpose |
 |---|---:|---|
-| `NODE_MAX_OLD_SPACE_SIZE` | `256` MiB | Caps V8 old-space heap; process RSS can be higher. |
+| `LITE_NODE_MAX_OLD_SPACE_SIZE` | `256` MiB | Sets `NODE_MAX_OLD_SPACE_SIZE` for this profile; process RSS can be higher. |
 | `DB_POOL_MAX` | `3` | Limits PostgreSQL connections opened by the app. |
 | `BULK_RUNS_MAX_CONCURRENT` | `1` | Serializes background bulk runs. |
 | `FILE_WRITE_MAX_CONCURRENT_WRITES` | `1` | Limits concurrent file writes. |
@@ -24,7 +32,7 @@ Keep the normal `.env` file and required secrets from the upstream installation 
 | PostgreSQL `work_mem` | `2MB` | Limits per-operation sort/hash memory defaults. |
 | PostgreSQL `maintenance_work_mem` | `32MB` | Reduces maintenance memory allocation. |
 
-All app-level values can be overridden in `.env` or the shell. The PostgreSQL settings can be changed by editing `docker-compose.lite.yml`.
+The overlay uses the locally built `bookorbit-lite:local` image by default. Set `LITE_APP_IMAGE` to use another image tag. The upstream `.env.example` sets `NODE_MAX_OLD_SPACE_SIZE=2048`, so this profile deliberately uses the separate `LITE_NODE_MAX_OLD_SPACE_SIZE` variable; it will not silently inherit that upstream 2048 MiB setting. The other app-level values can be overridden in `.env` or the shell. PostgreSQL settings can be changed by editing `docker-compose.lite.yml`.
 
 ## Important limitations
 
